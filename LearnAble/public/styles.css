@@ -1,15 +1,18 @@
-
+/* Includes padding and borders in element dimensions */
 * {
   box-sizing: border-box;
 }
 
+/* General website appearance */
 body {
   font-family: Arial, sans-serif;
   margin: 0;
   background: #f8f5ff;
   color: #302b42;
+  line-height: 1.6;
 }
 
+/* Header */
 header {
   background: #7154a1;
   color: white;
@@ -21,6 +24,7 @@ nav {
   margin-top: 20px;
 }
 
+/* General button styling */
 button {
   background: #7154a1;
   color: white;
@@ -29,23 +33,41 @@ button {
   padding: 12px 20px;
   margin: 5px;
   cursor: pointer;
+  font-size: 15px;
 }
 
+/* Navigation buttons */
 nav button {
   background: white;
   color: #7154a1;
 }
 
+/* Visual feedback when hovering */
 button:hover {
   opacity: 0.85;
 }
 
+/* Disabled navigation buttons */
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Visible keyboard navigation */
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #302b42;
+  outline-offset: 3px;
+}
+
+/* Main website layout */
 main {
   max-width: 850px;
   margin: 35px auto;
   padding: 20px;
 }
 
+/* Card-style sections */
 section {
   background: white;
   padding: 30px;
@@ -53,10 +75,12 @@ section {
   box-shadow: 0 4px 15px #00000012;
 }
 
-section[hidden], div[hidden] {
-  display: none;
+/* Hides inactive elements */
+[hidden] {
+  display: none !important;
 }
 
+/* Registration and login forms */
 form {
   display: flex;
   flex-direction: column;
@@ -68,16 +92,237 @@ input {
   padding: 12px;
   border: 1px solid #ccc;
   border-radius: 6px;
+  font-size: 16px;
 }
 
+/* Responsive grid for math lessons */
+.lesson-list {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+/* Selected lesson container */
 #lesson {
-  margin-top: 20px;
+  margin-top: 25px;
   padding: 20px;
   background: #f1eafa;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
+/* Individual step explanation */
+.step-card {
+  background: white;
+  border-left: 4px solid #7154a1;
+  padding: 25px;
+  margin: 16px 0;
+  border-radius: 8px;
+  line-height: 1.7;
+}
+
+#stepTitle {
+  color: #7154a1;
+  margin-top: 0;
+}
+
+/* Makes the mathematical equation stand out */
+#equation {
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-align: center;
+  background: #f8f5ff;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+/* Current step indicator */
+#stepCount {
+  font-weight: bold;
+  color: #7154a1;
+}
+
+/* Step progress bar */
+progress {
+  width: 100%;
+  height: 14px;
+  accent-color: #7154a1;
+}
+
+/* Independent practice section */
+#practice {
+  border-top: 1px solid #b9a9d3;
+  margin-top: 20px;
+  padding-top: 12px;
+}
+
+#lessonQuestion {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* Answer choices */
+#answerButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+/* Hint displayed when the student needs help */
+#hint {
+  background: #fff4d6;
+  border-left: 4px solid #c59b36;
+  padding: 15px;
+  border-radius: 6px;
+  line-height: 1.6;
+}
+
+/* Answer feedback */
+#feedback {
+  font-weight: bold;
+  line-height: 1.6;
+}
+
+#progress {
+  background: #f1eafa;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+/* Footer */
 footer {
   text-align: center;
   padding: 25px;
+}
+
+/* Mobile-friendly layout */
+@media (max-width: 600px) {
+
+  main {
+    padding: 12px;
+    margin: 15px auto;
+  }
+
+  section {
+    padding: 18px;
+  }
+
+  .lesson-list {
+    grid-template-columns: 1fr;
+  }
+
+  .step-card {
+    padding: 15px;
+  }
+
+  #equation {
+    font-size: 1.2rem;
+  }
+}
+/* STUDY GOALS SECTION */
+
+#studyGoals {
+  margin-top: 30px;
+  padding: 25px;
+  background: #f8f5ff;
+  border-radius: 12px;
+  border: 1px solid #ded4ef;
+}
+
+#studyGoals h3 {
+  color: #7154a1;
+  margin-top: 0;
+}
+
+/* Dropdown menus */
+
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+  color: #302b42;
+  font-size: 16px;
+}
+
+select:focus-visible {
+  outline: 3px solid #302b42;
+  outline-offset: 3px;
+}
+
+/* List of saved study goals */
+
+#goalList {
+  display: grid;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+/* Individual study goal */
+
+.goal-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  border-left: 4px solid #7154a1;
+  box-shadow: 0 2px 8px #00000010;
+  overflow-wrap: anywhere;
+}
+
+.goal-card h4 {
+  margin-top: 0;
+  color: #302b42;
+}
+
+.goal-card p {
+  margin: 8px 0;
+}
+
+/* Goal status labels */
+
+.goal-status {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.status-not-started {
+  background: #eeeeee;
+  color: #444444;
+}
+
+.status-in-progress {
+  background: #fff0cc;
+  color: #795500;
+}
+
+.status-completed {
+  background: #d9f4df;
+  color: #246b35;
+}
+
+/* Edit and delete buttons */
+
+.goal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.delete-goal {
+  background: #a83b3b;
+}
+
+#cancelGoalButton {
+  background: #777777;
+}
+
+#goalFeedback {
+  font-weight: bold;
 }

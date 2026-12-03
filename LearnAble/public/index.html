@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -15,6 +14,7 @@
 
 <body>
 
+  <!-- Website header and navigation -->
   <header>
     <h1>LearnAble</h1>
     <p>Learning that adapts to how you learn.</p>
@@ -25,8 +25,7 @@
       <button onclick="showPage('login')">Login</button>
       <button onclick="showPage('dashboard')">Dashboard</button>
 
-      <button id="logoutButton"
-              onclick="logout()" hidden>
+      <button id="logoutButton" onclick="logout()" hidden>
         Logout
       </button>
     </nav>
@@ -34,26 +33,37 @@
 
   <main>
 
-    <!-- HOME -->
+    <!-- Homepage -->
     <section id="home">
+
       <h2>Welcome to LearnAble!</h2>
 
       <p>
-        LearnAble helps students learn at their own pace
-        with short lessons, simple explanations, and
-        personalized learning options.
+        LearnAble helps students build confidence in mathematics
+        through guided examples, step-by-step explanations,
+        and independent practice.
+      </p>
+
+      <h3>Learn at your own pace</h3>
+
+      <p>
+        Complex math problems are broken down into smaller,
+        manageable steps to make learning less overwhelming.
       </p>
 
       <button onclick="showPage('register')">
         Get Started
       </button>
+
     </section>
 
-    <!-- REGISTER -->
+    <!-- Registration -->
     <section id="register" hidden>
+
       <h2>Create an Account</h2>
 
       <form id="registerForm">
+
         <label for="name">Name</label>
         <input id="name" required>
 
@@ -65,14 +75,18 @@
                minlength="8" required>
 
         <button type="submit">Register</button>
+
       </form>
+
     </section>
 
-    <!-- LOGIN -->
+    <!-- Login -->
     <section id="login" hidden>
+
       <h2>Login</h2>
 
       <form id="loginForm">
+
         <label for="loginEmail">Email</label>
         <input id="loginEmail" type="email" required>
 
@@ -80,68 +94,164 @@
         <input id="loginPassword" type="password" required>
 
         <button type="submit">Login</button>
+
       </form>
+
     </section>
 
-    <!-- DASHBOARD -->
+    <!-- Learning dashboard -->
     <section id="dashboard" hidden>
+
       <h2>My Learning Dashboard</h2>
 
       <p>Welcome to your learning space!</p>
 
-      <h3>Learning Preferences</h3>
+      <h3>Guided Math Lessons</h3>
 
-      <label>
-        <input type="checkbox" id="largeText">
-        Larger text
-      </label>
+      <p>
+        Choose a topic, work through each step at your
+        own pace, and then try a new problem independently.
+      </p>
 
-      <label>
-        <input type="checkbox" id="simpleSteps">
-        Step-by-step explanations
-      </label>
+      <!-- JavaScript dynamically creates lesson buttons -->
+      <div class="lesson-list" id="lessonList"></div>
 
-      <h3>Math Lessons</h3>
-
-      <p>Select a lesson to begin learning.</p>
-
-      <div class="lesson-list">
-        <button onclick="startLesson(1)">
-          Lesson 1: Addition
-        </button>
-
-        <button onclick="startLesson(2)">
-          Lesson 2: Subtraction
-        </button>
-
-        <button onclick="startLesson(3)">
-          Lesson 3: Multiplication
-        </button>
-
-        <button onclick="startLesson(4)">
-          Lesson 4: Division
-        </button>
-      </div>
-
-      <!-- SELECTED LESSON -->
+      <!-- Selected lesson -->
       <div id="lesson" hidden>
 
-        <h3 id="lessonTitle"></h3>
+        <h3 id="lessonTitle" tabindex="-1"></h3>
 
-        <p id="lessonExplanation"></p>
+        <p>
+          Worked example:
+          <strong id="example"></strong>
+        </p>
 
-        <p id="lessonQuestion"></p>
+        <!-- Displays the current step number -->
+        <p id="stepCount"></p>
 
-        <div id="answerButtons"></div>
+        <!-- Visual progress through the explanation -->
+        <progress id="stepProgress"
+                  aria-label="Worked example progress">
+        </progress>
 
-        <p id="feedback" aria-live="polite"></p>
+        <!-- Displays one explanation at a time -->
+        <div class="step-card" aria-live="polite">
+
+          <h4 id="stepTitle"></h4>
+
+          <p id="equation"></p>
+
+          <p id="lessonExplanation"></p>
+
+        </div>
+
+        <!-- Step navigation -->
+        <button id="previousStep" onclick="moveStep(-1)">
+          Previous step
+        </button>
+
+        <button id="nextStep" onclick="moveStep(1)">
+          Next step
+        </button>
+
+        <!-- Practice appears after the final explanation -->
+        <div id="practice" hidden>
+
+          <h4>Now try it yourself</h4>
+
+          <p>
+            Apply what you just learned to solve
+            a different problem.
+          </p>
+
+          <p id="lessonQuestion"></p>
+
+          <div id="answerButtons"></div>
+
+          <button onclick="showHint()">
+            Show / hide hint
+          </button>
+
+          <p id="hint" hidden aria-live="polite"></p>
+
+          <p id="feedback" aria-live="polite"></p>
+
+        </div>
 
       </div>
 
+      <!-- Saved learning progress -->
       <h3>My Progress</h3>
 
-      <p id="progress">Lessons completed: 0</p>
+      <p id="progress">Lessons completed: 0 / 10</p>
+	  <!-- Personal study goals: CRUD functionality -->
 
+	  <div id="studyGoals">
+
+	    <h3>My Study Goals</h3>
+
+	    <p>
+	      Create personal learning goals to organize your
+	      studies and track what you want to accomplish.
+	    </p>
+
+	    <!-- Form used to create and update goals -->
+	    <form id="goalForm">
+
+	      <label for="goalTitle">Study goal</label>
+
+	      <input
+	        id="goalTitle"
+	        type="text"
+	        maxlength="100"
+	        placeholder="Example: Practice quadratic equations"
+	        required
+	      >
+
+	      <label for="goalTopic">Math topic</label>
+
+	      <select id="goalTopic" required>
+	        <option value="Addition">Addition</option>
+	        <option value="Subtraction">Subtraction</option>
+	        <option value="Multiplication">Multiplication</option>
+	        <option value="Division">Division</option>
+	        <option value="Fractions">Fractions</option>
+	        <option value="Order of Operations">Order of Operations</option>
+	        <option value="Algebra">Algebra</option>
+	        <option value="Percentages">Percentages</option>
+	        <option value="Quadratic Equations">Quadratic Equations</option>
+	        <option value="Systems of Equations">Systems of Equations</option>
+	      </select>
+
+	      <label for="goalStatus">Status</label>
+
+	      <select id="goalStatus">
+	        <option value="Not Started">Not Started</option>
+	        <option value="In Progress">In Progress</option>
+	        <option value="Completed">Completed</option>
+	      </select>
+
+	      <button type="submit" id="saveGoalButton">
+	        Add Study Goal
+	      </button>
+
+	      <button
+	        type="button"
+	        id="cancelGoalButton"
+	        onclick="resetGoalForm()"
+	        hidden
+	      >
+	        Cancel Editing
+	      </button>
+
+	    </form>
+
+	    <p id="goalFeedback" aria-live="polite"></p>
+
+	    <!-- Saved goals are dynamically displayed here -->
+	    <div id="goalList"></div>
+
+	  </div>
     </section>
 
   </main>
@@ -151,4 +261,5 @@
   </footer>
 
 </body>
+
 </html>
